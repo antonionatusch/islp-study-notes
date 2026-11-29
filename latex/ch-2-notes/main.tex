@@ -194,7 +194,7 @@ adverse reaction to a given
 drug (mathematically speaking,
 we'd define the patients' features as \textit{X}
 and their
-risk for a severe adverse reaction as \textit{Y})
+risk for a severe adverse reaction as \textit{Y}).
 
 Given that $ \epsilon $ averages to $ 0 $,
 we can predict $ Y $ using
@@ -239,7 +239,7 @@ it is easy to show that
 \begin{equation}
 	\begin{split}
 		E(Y - \hat{Y})^2 & = E[f(X) + \epsilon - \hat{f}(X)]^2                                                                                      \\
-		                 & = \underbrace{[f(X) - \hat{f(X)}]^2}_{\text{Reducible}} + \underbrace{\operatorname{Var}(\epsilon)}_{\text{Irreducible}}
+		                 & = \underbrace{[f(X) - \hat{f}(X)]^2}_{\text{Reducible}} + \underbrace{\operatorname{Var}(\epsilon)}_{\text{Irreducible}}
 	\end{split}
 \end{equation}
 
