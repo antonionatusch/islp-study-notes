@@ -21,7 +21,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Other Settings
-
+\setcounter{secnumdepth}{4}
 %%%%%%%%%%%%%%%%%%%%%%%%%% Page Setting %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \geometry{a4paper}
 
@@ -151,6 +151,7 @@ be seen on \eqref{eq:rearrange-sample-reg-eq}:
 
 \begin{equation}
 	\textit{SSR} = \sum_{i=1}^{n} \hat{u}_i ^ {2} = \sum_{i=1}^{n} (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2
+  \label{eq:ssr_def}
 \end{equation}
 
 , we can see that minimizing this sum
@@ -351,6 +352,16 @@ However, the closer we aspire to get to $ f $,
 the more complex the model is. Furthermore,
 fitting a more flexible model risks \textit{overfitting}
 the data, which means that it is sensitive to errors.
+
+Ordinary Least Squares is already explained on
+\eqref{eq:ssr_def}, but that only covers
+the case of simple linear regression.
+
+For multiple linear regression, which is
+more common in ML than simple linear regression,
+matrix algebra is commonly used used as follows:
+
+\paragraph{Finding coefficients $\beta$ to fit linear model to training data}
 
 % sub subsection Parametric Methods (end)
 
