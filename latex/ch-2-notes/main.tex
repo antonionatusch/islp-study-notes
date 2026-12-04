@@ -22,6 +22,7 @@
 
 % Other Settings
 \setcounter{secnumdepth}{4}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%% Page Setting %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \geometry{a4paper}
 
@@ -151,7 +152,7 @@ be seen on \eqref{eq:rearrange-sample-reg-eq}:
 
 \begin{equation}
 	\textit{SSR} = \sum_{i=1}^{n} \hat{u}_i ^ {2} = \sum_{i=1}^{n} (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2
-  \label{eq:ssr_def}
+	\label{eq:ssr_def}
 \end{equation}
 
 , we can see that minimizing this sum
@@ -308,7 +309,7 @@ which we will call the \textit{training data}.
 	\item $ x _{ij} $: value of the $ j $th predictor
 	      for observation $ i $, where $ i = 1, 2, \dots, n $ and $ 1, 2, \dots, p $.
 	\item $ y_i $: response variable for the $ i $th observation.
-  \item $ {(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)} $: training data, where $ x_i = (x _{i1}, x _{i2}, \dots, x _{ip})^\top $.
+	\item $ {(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)} $: training data, where $ x_i = (x _{i1}, x _{i2}, \dots, x _{ip})^\top $.
 \end{itemize}
 
 % sub subsection Assumptions (end)
@@ -326,9 +327,9 @@ Say we've assumed
 $ f $ has got the following linear model:
 
 \begin{equation}
-  f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 +
-  \dots + \beta_p X_p
-  \label{eq:linear-model-1}
+	f(X) = \beta_0 + \beta_1 X_1 + \beta_2 X_2 +
+	\dots + \beta_p X_p
+	\label{eq:linear-model-1}
 \end{equation}
 
 This simplifies the estimation process since,
@@ -362,7 +363,37 @@ more common in ML than simple linear regression,
 matrix algebra is commonly used used as follows:
 
 \paragraph{Finding coefficients $\beta$ to fit linear model to training data}
+According to Elements of Statistical Learning, 2nd edition\footnotemark,
+the way that one can fit the linear model when $ p > 1 $ goes as follows:
 
+Given a vector of inputs $ X^T = (X_1, X_2, \dots, X_p) $, where
+each individual component of this vector is a column vector
+containing all values for all p-features, a prediction of
+output Y is done via the model
+
+\begin{equation}
+  \hat{Y} = \hat{\beta}_0 + \sum_{j=1}^{p}X_j\beta_j.
+  \label{eq:y-pred-rss-step-1}
+\end{equation},
+where
+
+\begin{itemize}
+  \item $ \hat{Y} $: Predicted Y value.
+  \item $ \hat{\beta}_0 $: Intercept, also known as the \textit{bias} term in machine learning.
+    It's called \textit{bias} because it serves as a predisposition or offset applied to
+    a system (or, in this case, the model) before any input signals arrive.
+    Say we have a model predicting a house's price based on square footage; were
+    we to not have a bias term $ \neq 0 $, a lot with 0 square foot of
+    (built) house would be worth 0. However, the land itself is also valuable, so
+    it's best to make $\hat{\beta}_0$ worth, say, 50000.
+\end{itemize}
+
+
+\footnotetext{Since ISLP/R is presented as a "simpler" version
+	of this book: "(ISLP) arose from
+	the clear need for a broader and less technical treatment of the key topics
+	in statistical learning", sometimes, it'll be necessary to go back to ESL
+	for some stuff.}
 % sub subsection Parametric Methods (end)
 
 \subsubsection{Non-parametric Methods} % (fold)
